@@ -1,0 +1,44 @@
+### **New Interaction**
+- **Agent Version**: 2.2
+- **Date**: 30-03-2026 11:12
+- **User**: busra.iusein@epita.fr
+- **Prompt**: /Users/BUSRA/Downloads/lab1-hello-world-main-3/REPORT.md
+- **CoPilot Mode**: Ask
+- **CoPilot Model**: GPT-5.3-Codex
+- **Socratic Mode**: ON
+- **Changes Made**: No repository code changes; attempted to access an external REPORT.md path and gathered local context only.
+- **Context and Reasons for Changes**: Preserved workspace integrity while handling an ambiguous file-path-only prompt and collecting instruction context.
+
+### **New Interaction**
+- **Agent Version**: 2.2
+- **Date**: 30-03-2026 11:12
+- **User**: busra.iusein@epita.fr
+- **Prompt**: read #file:copilot-instructions.md and #file:journal-logger.agent.md 
+- **CoPilot Mode**: Ask
+- **CoPilot Model**: GPT-5.3-Codex
+- **Socratic Mode**: ON
+- **Changes Made**: No code changes; read and applied instruction requirements from the two referenced files.
+- **Context and Reasons for Changes**: Needed to confirm operating constraints (Socratic mode behavior and mandatory journaling format/workflow) before proceeding.
+
+
+### **New Interaction**
+- **Agent Version**: 2.2
+- **Date**: 30-03-2026 11:19
+- **User**: busra.iusein@epita.fr
+- **Prompt**: /Users/BUSRA/Downloads/lab1-hello-world-main-3/REPORT.md
+- **CoPilot Mode**: Ask
+- **CoPilot Model**: GPT-5.3-Codex
+- **Socratic Mode**: ON
+- **Changes Made**: No code changes; attempted to read an external report path but user skipped/cancelled tool execution.
+- **Context and Reasons for Changes**: User provided a file path as prompt; access attempts were not executed due cancellation, so no content could be retrieved.
+
+### **New Interaction**
+- **Agent Version**: 2.2
+- **Date**: 30-03-2026 11:19
+- **User**: busra.iusein@epita.fr
+- **Prompt**: Create a local git repo for this project
+- **CoPilot Mode**: Edit
+- **CoPilot Model**: GPT-5.3-Codex
+- **Socratic Mode**: ON
+- **Changes Made**: Initialized a local Git repository in the project root by creating .git inside this folder.
+- **Context and Reasons for Changes**: The folder was previously under a parent repo at /Users/BUSRA; initializing here creates an independent local repo for this project as requested.
