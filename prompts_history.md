@@ -14,3 +14,6 @@ Automatically captured prompt log. Entries are appended in chronological order (
 ### 07-04-2026 13:50
 - **Prompt**: "Create 11 pytest tests for bubble sort"
 
+### 07-04-2026 13:53
+- **Prompt**: can you rewrite the journal.md file with a summary of the copilot usage please?
+

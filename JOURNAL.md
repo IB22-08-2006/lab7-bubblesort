@@ -62,3 +62,19 @@
 - **Hook Version**: 1.02
 - **Date**: 07-04-2026 13:50
 - **Prompt**: "Create 11 pytest tests for bubble sort"
+
+### **New Interaction**
+- **Agent Version**: 2.2
+- **Date**: 07-04-2026 13:52
+- **User**: busra.iusein@epita.fr
+- **Prompt**: "Create 11 pytest tests for bubble sort"
+- **CoPilot Mode**: Edit
+- **CoPilot Model**: GPT-5.3-Codex
+- **Socratic Mode**: ON
+- **Changes Made**: Added 11 pytest tests in tests/test_main.py covering parse_numbers, should_swap, swap, bubble_pass behavior, bubble_sort behavior (including non-mutation and early-stop), and generate_list constraints.
+- **Context and Reasons for Changes**: User requested a complete test suite for bubble sort; tests were designed to validate core algorithm correctness, boundary behavior, and helper utility contracts. Verified execution with python3 -m pytest -q: 11 passed.
+
+### **New Interaction**
+- **Hook Version**: 1.02
+- **Date**: 07-04-2026 13:53
+- **Prompt**: can you rewrite the journal.md file with a summary of the copilot usage please?
