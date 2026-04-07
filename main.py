@@ -1,67 +1,22 @@
-"""Bubble sort learning skeleton.
+"""Entry points for CLI and visual bubble sort demonstrations."""
 
-Goal:
-- Keep this app runnable from day one.
-- Let you implement bubble sort in small steps using TODOs.
-"""
+from __future__ import annotations
 
-from typing import List, Tuple
+import argparse
 
-
-def parse_numbers(raw_text: str) -> List[int]:
-    """Convert user text like '5 2 9 1' into a list of ints.
-
-    TODO:
-    1) Split the input string into chunks.
-    2) Convert each chunk to an int.
-    3) Return the resulting list.
-    """
-    # Temporary placeholder so the app can run before you implement parsing.
-    return []
-
-
-def should_swap(left: int, right: int) -> bool:
-    """Return True if two neighboring numbers are out of order.
-
-    TODO:
-    - For ascending sort, decide when left and right should be swapped.
-    """
-    # TODO: Replace with real comparison logic.
-    return False
-
-
-def bubble_pass(data: List[int], end_index: int) -> int:
-    """Perform one pass over data[0:end_index].
-
-    Return value:
-    - Number of swaps done in this pass.
-
-    TODO:
-    1) Loop from index 0 up to end_index - 1.
-    2) Compare neighbors with should_swap(...).
-    3) Swap when needed.
-    4) Count how many swaps happened.
-    """
-    # TODO: Replace with one full bubble-sort pass.
-    return 0
-
-
-def bubble_sort(numbers: List[int]) -> Tuple[List[int], int]:
-    """Sort numbers with bubble sort.
-
-    Returns:
-    - A sorted copy of numbers
-    - The number of passes executed
-
-    TODO:
-    1) Copy the input list (do not mutate the original).
-    2) Repeatedly call bubble_pass(...), shrinking the unsorted section each time.
-    3) Stop early when a pass does 0 swaps.
-    """
-    # Placeholder implementation: copy without sorting.
-    sorted_copy = numbers.copy()
-    passes = 0
-    return sorted_copy, passes
+from sorting import (
+    bubble_pass,
+    bubble_sort,
+    generate_list,
+    parse_numbers,
+    should_swap,
+    swap,
+)
+from visualization import (
+    display_list,
+    run_pygame_bubble_visualization,
+    run_terminal_bubble_visualization,
+)
 
 
 def run_cli() -> None:
@@ -75,11 +30,14 @@ def run_cli() -> None:
         print("No input provided.")
         return
 
-    values = parse_numbers(raw)
+    try:
+        values = parse_numbers(raw)
+    except ValueError:
+        print("Invalid input. Please enter integers separated by spaces.")
+        return
 
-    # TODO: Improve validation after parse_numbers is implemented.
     if not values:
-        print("Could not parse numbers yet. Implement parse_numbers first.")
+        print("No numbers provided.")
         return
 
     sorted_values, pass_count = bubble_sort(values)
@@ -88,6 +46,78 @@ def run_cli() -> None:
     print(f"Passes:   {pass_count}")
 
 
-if __name__ == "__main__":
-    run_cli()
+def run_plain_demo(size: int) -> None:
+    """Show before/after without animation."""
+    arr = generate_list(size)
+    print("Before:", arr)
+    sorted_arr, pass_count = bubble_sort(arr)
+    print("After: ", sorted_arr)
+    print("Passes:", pass_count)
 
+
+def run_terminal_demo(size: int, delay: float) -> None:
+    """Run terminal visualization (step-by-step animation)."""
+    arr = generate_list(size)
+    print("Starting terminal visualization...")
+    passes = run_terminal_bubble_visualization(arr, delay=delay)
+    print("Sorted:", arr)
+    print("Passes:", passes)
+
+
+def run_pygame_demo(size: int, delay_ms: int) -> None:
+    """Run pygame bar visualization with controls."""
+    arr = generate_list(size)
+    try:
+        passes = run_pygame_bubble_visualization(arr, delay_ms=delay_ms)
+    except RuntimeError as error:
+        print(error)
+        return
+    print("Sorted:", arr)
+    print("Passes:", passes)
+
+
+def main() -> None:
+    """Program entry point.
+
+    Modes:
+    - cli: parse user-entered numbers and sort once
+    - plain: random list before/after
+    - terminal: terminal animation
+    - pygame: graphical animation
+    """
+    parser = argparse.ArgumentParser(description="Bubble sort demos and visualizations")
+    parser.add_argument(
+        "--mode",
+        choices=["cli", "plain", "terminal", "pygame"],
+        default="cli",
+        help="Execution mode",
+    )
+    parser.add_argument(
+        "--size", type=int, default=20, help="Random list size for non-cli modes"
+    )
+    parser.add_argument(
+        "--delay",
+        type=float,
+        default=0.3,
+        help="Terminal frame delay in seconds",
+    )
+    parser.add_argument(
+        "--delay-ms",
+        type=int,
+        default=100,
+        help="Pygame frame delay in milliseconds",
+    )
+    args = parser.parse_args()
+
+    if args.mode == "cli":
+        run_cli()
+    elif args.mode == "plain":
+        run_plain_demo(args.size)
+    elif args.mode == "terminal":
+        run_terminal_demo(args.size, args.delay)
+    else:
+        run_pygame_demo(args.size, args.delay_ms)
+
+
+if __name__ == "__main__":
+    main()
